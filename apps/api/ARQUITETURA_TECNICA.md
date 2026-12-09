@@ -1,4 +1,6 @@
-# 🦸 Arquitetura Técnica 
+# 🦸 Arquitetura Técnica da API
+
+Os caminhos de arquivos citados aqui são relativos a `apps/api/`. A organização geral do repositório está no README da raiz.
 
 ## 📋 Visão Geral do Projeto
 
@@ -128,7 +130,7 @@ Traduzir objetos JavaScript para comandos SQL e vice-versa.
 // config/database.js
 const AppDataSource = new DataSource({
     type: "sqlite",                    // Tipo do banco
-    database: "heroes.sqlite",         // Arquivo do banco
+    database: path.join(__dirname, "../data/heroes.sqlite"), // Arquivo do banco
     synchronize: true,                 // Cria tabelas automaticamente
     entities: [User, Hero],            // Modelos que viram tabelas
 });
@@ -339,7 +341,7 @@ const validarNivel = (nivel) => {
 ### **Exemplo: POST /api/heroes/create**
 
 ```
-1. Cliente (Postman)
+1. Cliente (Postman ou interface web)
    ↓ Envia: JSON + Authorization Header
    
 2. Express

@@ -31,10 +31,10 @@ if %errorlevel% equ 0 (
     echo ========================================
     echo.
     echo Para executar o projeto:
-    echo   npm start
+    echo   npm run start:api
     echo.
     echo Para desenvolvimento com auto-reload:
-    echo   npm run dev
+    echo   npm run dev:api
     echo.
 ) else (
     echo.

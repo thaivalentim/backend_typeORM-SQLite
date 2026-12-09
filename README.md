@@ -1,214 +1,66 @@
-# Backend com Node.js + Express + TypeORM + SQLite
+# Sistema de heróis
 
-Um projeto didático para aprender **TypeORM**, **SQLite** e desenvolvimento de **APIs REST** com Node.js e Express.
+Repositório de estudo para desenvolver uma aplicação web completa a partir da API existente de cadastro e gerenciamento de heróis.
 
-## 📋 O que este projeto faz?
+## Organização
 
-- **Sistema de cadastro e login** com JWT
-- **Montagem de times de heróis** com validação rigorosa
-- **CRUD completo** para gerenciar heróis
-- **Autenticação segura** com bcrypt e tokens
-- **Banco SQLite** com TypeORM
-- **API REST** testável via Postman
-
-## 🛠️ Tecnologias utilizadas
-
-- **Node.js** - Runtime JavaScript
-- **Express** - Framework web
-- **TypeORM** - ORM para TypeScript/JavaScript
-- **SQLite** - Banco de dados local
-- **JWT** - Autenticação via tokens
-- **Bcrypt** - Criptografia de senhas
-
-## 📁 Estrutura do projeto
-
-```
-├── config/
-│   └── database.js         # Configuração do SQLite
-├── controllers/
-│   ├── authController.js   # Lógica de login/cadastro
-│   └── heroController.js   # CRUD dos heróis
-├── middleware/
-│   └── auth.js             # Verificação JWT
-├── models/
-│   ├── User.js             # Modelo da tabela users
-│   └── Hero.js             # Modelo da tabela heroes_team
-├── routes/
-│   ├── auth.js             # Rotas de autenticação
-│   └── heroes.js           # Rotas CRUD de heróis
-├── utils/
-│   └── heroValidators.js   # Validadores de heróis
-├── .env                    # Variáveis de ambiente
-├── app.js                  # Servidor principal
-└── heroes.sqlite           # Banco de dados (gerado automaticamente)
+```text
+apps/
+  api/                 API Express, regras de negócio e acesso ao SQLite
+    data/              Banco local gerado pela API (não versionado)
+    web/               Interface do Esquadrão em React + Vite
+package.json           Comandos e configuração dos npm workspaces
+package-lock.json      Dependências de todos os workspaces
 ```
 
-## 🚀 Como executar
+Cada aplicação tem seu próprio `package.json`. O da raiz reúne os workspaces e oferece comandos comuns. A página inicial apresenta uma prévia demonstrativa antes do login. O cadastro e a consulta de heróis usam os registros da conta na API.
 
-### 1. Clone o repositório
+Não há pasta `packages/shared` por enquanto. Ela só será útil se surgir código realmente compartilhado entre API e interface; o formato das respostas HTTP já serve como contrato inicial.
+
+## Instalar as dependências
+
+Requer Node.js 22.12 ou mais recente e npm. O arquivo `.nvmrc` recomenda a versão 22. `nvm` é uma ferramenta separada: se o comando `nvm` não existir no seu Bash, instale-o primeiro seguindo o [procedimento oficial](https://github.com/nvm-sh/nvm#installing-and-updating):
+
 ```bash
-git clone <seu-repositorio>
-cd TypeORM_SQLite
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
+source ~/.bashrc
+command -v nvm
 ```
 
-### 2. Instale as dependências
+Depois, execute na raiz do repositório:
+
 ```bash
-npm install
+nvm install
+nvm use
+node --version
 ```
 
-### 3. Configure as variáveis de ambiente
-Copie `.env.example` para `.env` e configure:
-```
-JWT_SECRET=sua_chave_secreta_aqui_256_bits
-```
+Sem `nvm`, instale uma versão compatível pelo site oficial do Node.js e confirme com `node --version`. Para começar apenas com a interface, execute:
 
-### 4. Execute o servidor
 ```bash
-npm start
+npm install -w @heroes/web
 ```
 
-O servidor estará rodando em `http://localhost:3001`
+`-w` escolhe o workspace web. Quando quiser instalar também as dependências da API, execute `npm install` na raiz. O lockfile compartilhado já registra os dois workspaces.
 
-## 📡 Endpoints da API
+## Executar o frontend
 
-### Autenticação
-
-#### Cadastro
-```http
-POST /api/auth/register
-Content-Type: application/json
-
-{
-  "username": "seu_usuario",
-  "password": "sua_senha",
-  "email": "seu@email.com"
-}
+```bash
+npm run dev:web
 ```
 
-#### Login
-```http
-POST /api/auth/login
-Content-Type: application/json
+Abra o endereço mostrado pelo Vite no terminal, normalmente `http://localhost:5173`. A capa e a prévia funcionam sozinhas. Para criar uma conta, entrar, cadastrar e consultar heróis, inicie a API em outro terminal. Veja [como os arquivos da interface se conectam](apps/web/README.md).
 
-{
-  "username": "seu_usuario",
-  "password": "sua_senha"
-}
+## Executar a API
+
+```bash
+cp apps/api/.env.example apps/api/.env
+# Defina JWT_SECRET em apps/api/.env
+npm run dev:api
 ```
 
-### CRUD de Heróis (Requer autenticação)
+A API responde em `http://localhost:3001`. O comando `npm start` executa a API sem reinício automático. O banco é criado em `apps/api/data/heroes.sqlite`, independentemente da pasta de onde o servidor for iniciado.
 
-#### Criar herói
-```http
-POST /api/heroes/create
-Authorization: Bearer SEU_TOKEN
-Content-Type: application/json
+Se você já tinha um banco em `heroes.sqlite` na raiz do projeto, mova esse arquivo para `apps/api/data/heroes.sqlite` antes de iniciar a API. Se você tinha um `.env` na raiz, copie seu `JWT_SECRET` para `apps/api/.env`.
 
-{
-  "nome": "Superman",
-  "habilidade": "Voo",
-  "nivel": 95,
-  "categoria": "Alienígena",
-  "origem": "Krypton"
-}
-```
-
-#### Listar time
-```http
-GET /api/heroes/team
-Authorization: Bearer SEU_TOKEN
-```
-
-#### Buscar herói específico
-```http
-GET /api/heroes/:id
-Authorization: Bearer SEU_TOKEN
-```
-
-#### Atualizar herói
-```http
-PUT /api/heroes/:id
-Authorization: Bearer SEU_TOKEN
-Content-Type: application/json
-
-{
-  "nivel": 100,
-  "categoria": "Deus"
-}
-```
-
-#### Deletar herói
-```http
-DELETE /api/heroes/:id
-Authorization: Bearer SEU_TOKEN
-```
-
-## 🔐 Como testar com Postman
-
-1. **Cadastre um usuário** usando `/api/auth/register`
-2. **Faça login** usando `/api/auth/login`
-3. **Copie o token** da resposta do login
-4. **Use o token** no header `Authorization: Bearer TOKEN` nas rotas protegidas
-5. **Monte seu time** criando, listando, atualizando e removendo heróis
-
-## 🗄️ Banco de dados
-
-O projeto usa **SQLite** com duas tabelas:
-
-### Tabela `users`
-- `id` - Chave primária auto-incremento
-- `username` - Nome de usuário único
-- `email` - Email único
-- `password` - Senha criptografada (bcrypt)
-- `createdAt` - Data de criação
-
-### Tabela `heroes_team`
-- `id` - Chave primária auto-incremento
-- `userId` - Referência ao usuário
-- `nome` - Nome do herói (validado)
-- `habilidade` - Poder do herói (validado)
-- `nivel` - Nível do herói (1-100)
-- `categoria` - Tipo do herói
-- `origem` - Origem do herói
-- `createdAt` - Data de criação
-- `updatedAt` - Data de atualização
-
-## 🦸‍♂️ Heróis Disponíveis
-
-**32 heróis válidos:** Superman, Batman, Wonder Woman, Flash, Spider-Man, Iron Man, Captain America, Thor, Hulk, e mais!
-
-**25 habilidades válidas:** Voo, Super Força, Velocidade, Invisibilidade, Telepatia, Magia, e mais!
-
-## 📚 Para visualizar o banco
-
-Use o **DB Browser for SQLite** para abrir o arquivo `heroes.sqlite` e visualizar os dados.
-
-## 🎯 Conceitos aprendidos
-
-- **ORM (Object-Relational Mapping)** com TypeORM
-- **EntitySchema** para definir modelos
-- **Repository Pattern** para operações no banco
-- **Middleware** para autenticação
-- **JWT** para sessões stateless
-- **Bcrypt** para segurança de senhas
-- **Arquitetura MVC** (Model-View-Controller)
-- **API REST** com Express
-- **CRUD** completo
-- **Validações** de dados
-
-## 🔧 Scripts disponíveis
-
-- `npm start` - Executa o servidor
-- `npm run dev` - Executa com auto-reload
-
-## 📖 Documentação Técnica
-
-Veja o arquivo `ARQUITETURA_TECNICA.md` para entender como todas as tecnologias trabalham juntas.
-
-## 🤝 Contribuindo
-
-Este é um projeto didático! Sinta-se livre para:
-- Fazer fork
-- Sugerir melhorias
-- Adicionar novas funcionalidades
-- Usar como base para seus projetos
+A [documentação da API](apps/api/README.md) descreve as rotas atuais.

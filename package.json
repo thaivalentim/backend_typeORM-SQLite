@@ -1,33 +1,18 @@
 {
-  "name": "typeorm-sqlite-heroes",
+  "name": "heroes-app",
   "version": "1.0.0",
-  "description": "Backend com Node.js + Express + TypeORM + SQLite para sistema de heróis",
-  "main": "app.js",
-  "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon app.js"
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
   },
-  "dependencies": {
-    "express": "^4.18.2",
-    "typeorm": "^0.3.17",
-    "sqlite3": "^5.1.6",
-    "jsonwebtoken": "^9.0.2",
-    "bcrypt": "^5.1.1",
-    "dotenv": "^16.3.1",
-    "cors": "^2.8.5"
-  },
-  "devDependencies": {
-    "nodemon": "^3.0.1"
-  },
-  "keywords": [
-    "nodejs",
-    "express",
-    "typeorm",
-    "sqlite",
-    "jwt",
-    "heroes",
-    "api"
+  "workspaces": [
+    "apps/*"
   ],
-  "author": "",
-  "license": "MIT"
+  "scripts": {
+    "start": "npm run start -w @heroes/api",
+    "dev": "npm run dev -w @heroes/api",
+    "start:api": "npm run start -w @heroes/api",
+    "dev:api": "npm run dev -w @heroes/api",
+    "dev:web": "npm run dev -w @heroes/web"
+  }
 }
