@@ -1,8 +1,8 @@
-import { Brand } from './Brand.jsx';
+import { Brand } from '../shared/Brand.jsx';
 import { HeroArt } from './HeroArt.jsx';
 import { heroDossiers } from './heroDossiers.js';
 import { heroEasterEggs } from './heroEasterEggs.js';
-import { catalogPath, createHeroPath } from './navigation.js';
+import { catalogPath, createHeroPath } from '../app/navigation.js';
 import './heroDossier.css';
 
 function StoryPanel({ as: Panel = 'li', title, narration, edition, source }) {

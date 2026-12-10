@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AccountDialog } from './AccountDialog.jsx';
-import { displayName } from './heroDossiers.js';
-import { Landing } from './Landing.jsx';
+import { AccountDialog } from '../account/AccountDialog.jsx';
+import { displayName } from '../heroes/heroDossiers.js';
+import { Landing } from '../home/Landing.jsx';
 import { catalogPath, readRoute } from './navigation.js';
-import { TeamPage } from './TeamPage.jsx';
-import './styles.css';
-import './quartel.css';
+import { TeamPage } from '../team/TeamPage.jsx';
+import '../styles/global.css';
+import '../home/home.css';
+import '../team/quartel.css';
 
 const sessionKey = 'entrequadros.session';
 

@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { AppDataSource } = require('../config/database');
+const { isUniqueConstraintError } = require('../utils/sqliteConstraints');
 
 const register = async (req, res) => {
   try {
@@ -23,7 +24,7 @@ const register = async (req, res) => {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    const user = await userRepo.save({
+    await userRepo.insert({
       username,
       email,
       password: hashedPassword
@@ -34,6 +35,12 @@ const register = async (req, res) => {
       user: { username }
     });
   } catch (error) {
+    if (isUniqueConstraintError(error, 'users.username')) {
+      return res.status(409).json({ error: 'Usuário já existe' });
+    }
+    if (isUniqueConstraintError(error, 'users.email')) {
+      return res.status(409).json({ error: 'E-mail já cadastrado' });
+    }
     console.error('Erro ao registrar usuário:', error);
     return res.status(500).json({ error: 'Erro interno do servidor' });
   }

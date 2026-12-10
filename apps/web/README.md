@@ -25,9 +25,9 @@ O catálogo fica em `/equipe?aba=catalogo`, e cada ficha pública usa `/herois/<
 
 ### Adicionar um herói
 
-1. Adicione o nome a `NOMES_VALIDOS` e use o mesmo nome como chave da ficha. [Validadores da API](../api/utils/heroValidators.js) · [Fichas](src/heroDossiers.js)
+1. Adicione o nome a `NOMES_VALIDOS` e use o mesmo nome como chave da ficha. [Validadores da API](../api/utils/heroValidators.js) · [Fichas](src/heroes/heroDossiers.js)
 2. Defina um `id` único para a URL e preencha os dados e os quadros da ficha.
-3. Salve o retrato em `public/hero-catalog-board/` e registre o arquivo e seu ponto de recorte. [Mapa de retratos](src/HeroArt.jsx) · [Créditos das imagens](IMAGE_CREDITS.md)
+3. Salve o retrato em `public/hero-catalog-board/` e registre o arquivo e seu ponto de recorte. [Mapa de retratos](src/heroes/HeroArt.jsx) · [Créditos das imagens](IMAGE_CREDITS.md)
 
 ## Build
 

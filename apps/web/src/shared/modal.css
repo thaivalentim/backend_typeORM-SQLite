@@ -1,0 +1,58 @@
+.form-dialog {
+  width: min(100% - 2 * var(--edge), 34rem);
+  max-height: calc(100% - 2 * var(--space-4));
+  padding: clamp(var(--space-3), 3.5vw, var(--space-5));
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--frame);
+  box-shadow: var(--print-shadow);
+}
+
+.form-dialog::backdrop { background: rgb(17 17 17 / 70%); }
+
+.form-dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--line);
+}
+
+.form-dialog h2 { font-size: clamp(2.25rem, 7vw, 3.4rem); }
+
+.form-dialog__close {
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--ink);
+  background: var(--paper-light);
+  border: var(--line);
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.form-dialog__close:hover:enabled { background: var(--yellow); }
+
+.form-dialog__message {
+  margin-top: var(--space-3);
+  color: var(--muted);
+}
+
+.form-dialog fieldset {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-1);
+  padding-bottom: var(--space-1);
+}

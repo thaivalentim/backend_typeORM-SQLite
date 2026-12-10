@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { request } from './api.js';
+import { request } from '../shared/api.js';
 
 export function useTeam(token, onExpire) {
   const [result, setResult] = useState(null);

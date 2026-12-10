@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Brand } from './Brand.jsx';
+import { Brand } from '../shared/Brand.jsx';
 import { HeroPreview } from './HeroPreview.jsx';
 import { SpiderScene } from './SpiderScene.jsx';
 

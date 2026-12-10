@@ -1,4 +1,5 @@
 import { displayName } from './heroDossiers.js';
+import './heroArt.css';
 
 const catalogArt = {
   Superman: { file: 'superman.jpg', focus: '50% 10%' },

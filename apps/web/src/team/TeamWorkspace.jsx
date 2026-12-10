@@ -1,99 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Brand } from './Brand.jsx';
+import { HeroDossier } from '../heroes/HeroDossier.jsx';
+import { displayName, heroDossiers } from '../heroes/heroDossiers.js';
+import { heroEasterEggs } from '../heroes/heroEasterEggs.js';
+import { Modal } from '../shared/Modal.jsx';
+import { request } from '../shared/api.js';
 import { HeroDialog } from './HeroDialog.jsx';
-import { HeroDossier } from './HeroDossier.jsx';
-import { Modal } from './Modal.jsx';
 import { TeamCatalog } from './TeamCatalog.jsx';
+import { TeamFrame, TeamTabs } from './TeamLayout.jsx';
 import { HeroFields, TeamRoster } from './TeamRoster.jsx';
-import { request } from './api.js';
-import { displayName, heroDossiers } from './heroDossiers.js';
-import { heroEasterEggs } from './heroEasterEggs.js';
 import { useTeam } from './useTeam.js';
 
-const views = ['equipe', 'catalogo'];
 const heroFields = ['nome', 'habilidade', 'nivel', 'categoria', 'origem', 'updatedAt'];
-
-function TeamFrame({ headingRef, session, onLink, onSignOut, children }) {
-  return (
-    <>
-      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <header className="site-header quartel-header">
-        <div className="page-width quartel-header__layout">
-          <Brand href="/" onClick={onLink} />
-          {session && (
-            <div className="site-header__actions">
-              <button className="text-button quartel-header__exit" type="button" onClick={onSignOut}>Sair</button>
-            </div>
-          )}
-        </div>
-      </header>
-
-      <main className="quartel" id="conteudo" tabIndex={-1}>
-        <div className="quartel-banner">
-          <div className="quartel-banner__photo" aria-hidden="true">
-            <img src="/images/quartel-times-square.webp" alt="" fetchPriority="high" width="1400" height="933" />
-          </div>
-          <div className="page-width quartel-banner__title">
-            <h1 ref={headingRef} tabIndex={-1}>Quartel do<br />Entrequadros<span aria-hidden="true">.</span></h1>
-          </div>
-        </div>
-        <div className="quartel-workspace">{children}</div>
-      </main>
-    </>
-  );
-}
-
-export function TeamPage(props) {
-  if (props.session) return <TeamWorkspace {...props} />;
-  if (props.route.page === 'dossier') return <HeroDossier {...props} nome={props.route.nome} />;
-
-  const { view } = props.route;
-
-  return (
-    <TeamFrame {...props}>
-      <TeamTabs view={view} onChange={props.onChangeView} />
-      <section id="painel-equipe" role="tabpanel" tabIndex={0} aria-labelledby="tab-equipe" hidden={view !== 'equipe'}>
-        <div className="quartel-state quartel-state--entry">
-          <h2>Entre para acessar sua equipe.</h2>
-          <p>{props.expired ? 'Sua sessão terminou. Entre novamente para continuar.' : 'Acesse sua conta para consultar e editar suas fichas.'}</p>
-          <button id="quartel-enter" className="button button--red" type="button" onClick={props.onLogin}>Entrar</button>
-        </div>
-      </section>
-      <section id="painel-catalogo" role="tabpanel" tabIndex={0} aria-labelledby="tab-catalogo" hidden={view !== 'catalogo'}>
-        {view === 'catalogo' && <TeamCatalog {...props.catalogFilters} onLink={props.onLink} />}
-      </section>
-    </TeamFrame>
-  );
-}
-
-function TeamTabs({ view, onChange }) {
-  function navigateTabs(event) {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-    event.preventDefault();
-    const next = event.key === 'Home' ? views[0] : event.key === 'End' ? views[1] : views.find((item) => item !== view);
-    onChange(next);
-    document.getElementById(`tab-${next}`)?.focus();
-  }
-
-  return (
-    <div className="quartel-tabs" role="tablist" aria-label="Vistas do Quartel" onKeyDown={navigateTabs}>
-      {views.map((id) => (
-        <button
-          key={id}
-          id={`tab-${id}`}
-          role="tab"
-          type="button"
-          aria-selected={view === id}
-          aria-controls={`painel-${id}`}
-          tabIndex={view === id ? 0 : -1}
-          onClick={() => onChange(id)}
-        >
-          {id === 'equipe' ? 'Minha equipe' : 'Catálogo de heróis'}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 function RemoveDialog({ hero, pending, problem, onClose, onSubmit }) {
   return (
@@ -128,7 +45,7 @@ function RecruitmentClipping({ newspaper, headline, message }) {
   );
 }
 
-function TeamWorkspace({ session, route, recoveredAction, catalogFilters, onChangeView, onExpire, onFormClosed, ...frame }) {
+export function TeamWorkspace({ session, route, recoveredAction, catalogFilters, onChangeView, onExpire, onFormClosed, ...frame }) {
   const { token } = session;
   const { result, refresh } = useTeam(token, onExpire);
   const [selectedId, setSelectedId] = useState(recoveredAction?.hero?.id);

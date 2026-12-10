@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useRef } from 'react';
+import './modal.css';
 
 export function Modal({ title, pending, onClose, children }) {
   const ref = useRef(null);

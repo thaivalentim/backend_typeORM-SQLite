@@ -10,11 +10,6 @@ const heroRoutes = require('./routes/heroes');
 const app = express();
 const port = 3001;
 
-// Inicializar conexão SQLite
-AppDataSource.initialize()
-  .then(() => console.log('Conectado ao SQLite'))
-  .catch(error => console.log('Erro:', error));
-
 // Middlewares
 app.use(cors());
 app.use(express.json());
@@ -23,6 +18,14 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/heroes', heroRoutes);
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}/`);
-});
+AppDataSource.initialize()
+  .then(() => {
+    console.log('Conectado ao SQLite');
+    app.listen(port, () => {
+      console.log(`Server running at http://localhost:${port}/`);
+    });
+  })
+  .catch(error => {
+    console.error('Erro ao inicializar o SQLite:', error.message);
+    process.exitCode = 1;
+  });

@@ -52,7 +52,7 @@ const validarOrigem = (origem) => {
 };
 
 const validarNivel = (nivel) => {
-    return nivel >= 1 && nivel <= 100;
+    return Number.isInteger(nivel) && nivel >= 1 && nivel <= 100;
 };
 
 module.exports = {

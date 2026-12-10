@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { heroEasterEggs } from './heroEasterEggs.js';
+import { heroEasterEggs } from '../heroes/heroEasterEggs.js';
 
 const motionQuery = '(min-width: 56.25rem) and (height > 27rem) and (prefers-reduced-motion: no-preference)';
 const sprite = {

@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { dossierPath, heroDossiers } from './heroDossiers.js';
+import { dossierPath, heroDossiers } from '../heroes/heroDossiers.js';
 
 const heroes = [
   {

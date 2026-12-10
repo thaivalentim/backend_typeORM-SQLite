@@ -1,4 +1,4 @@
-import { dossierName, heroDossiers } from './heroDossiers.js';
+import { dossierName, heroDossiers } from '../heroes/heroDossiers.js';
 
 export const catalogPath = '/equipe?aba=catalogo';
 

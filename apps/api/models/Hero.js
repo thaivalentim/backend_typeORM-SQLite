@@ -3,6 +3,11 @@ const { EntitySchema } = require("typeorm");
 const Hero = new EntitySchema({
     name: "Hero",
     tableName: "heroes_team",
+    indices: [{
+        name: "IDX_heroes_team_userId_nome",
+        columns: ["userId", "nome"],
+        unique: true,
+    }],
     columns: {
         id: {
             primary: true,

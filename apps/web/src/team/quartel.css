@@ -313,28 +313,6 @@
 
 .quartel-row:focus-visible { outline-offset: -5px; }
 
-.quartel-row__portrait {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(2.65rem, 4vw, 3.15rem);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border: var(--line);
-  color: var(--paper-light);
-  background: var(--blue);
-  font: 900 1.2rem/1 var(--display);
-  text-transform: uppercase;
-}
-
-.quartel-row__portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .quartel-row__data { display: grid; gap: 0.2rem; overflow-wrap: anywhere; }
 
 .quartel-row strong {
@@ -496,58 +474,13 @@
 .quartel-form-name { font: 900 1.8rem/1 var(--display); text-transform: uppercase; }
 .quartel-confirm { margin-top: var(--space-4); }
 
-.quartel-art {
-  --art-paper: #276096;
-  --art-ink: var(--paper-light);
-  position: relative;
+.form-dialog__columns {
   display: grid;
-  align-items: end;
-  overflow: hidden;
-  isolation: isolate;
-  container-type: inline-size;
-  aspect-ratio: 2 / 1;
-  background:
-    radial-gradient(rgb(11 21 37 / 42%) 1px, transparent 1.2px) 0 0 / 6px 6px,
-    linear-gradient(-16deg, rgb(11 21 37 / 25%) 0 21%, transparent 21% 27%, rgb(255 255 255 / 8%) 27% 29%, transparent 29%),
-    var(--art-paper);
-  border-bottom: var(--line);
-}
-
-.quartel-art--batman { --art-paper: #182c4e; }
-.quartel-art--flash, .quartel-art--shazam { --art-paper: #a62531; }
-.quartel-art--hulk, .quartel-art--green-lantern, .quartel-art--green-arrow { --art-paper: #23564b; }
-
-.quartel-art__type {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: var(--space-1) var(--space-2);
-  color: var(--art-ink);
-  font: 900 clamp(1.35rem, 15.5cqw, 3.85rem)/0.88 var(--display);
-  overflow-wrap: anywhere;
-  text-shadow: 2px 2px var(--night);
-  text-transform: uppercase;
-  transform: skew(-6deg);
-}
-
-.quartel-art img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-3);
 }
 
 .quartel-catalog__entry .quartel-art { aspect-ratio: 4 / 3; }
-
-.quartel-art--detail {
-  aspect-ratio: auto;
-  min-height: 16rem;
-  border-block-end: 0;
-  border-inline-end: var(--line);
-}
-
-.quartel-art--detail .quartel-art__type { padding: var(--space-3); }
 
 @media (min-width: 52rem) {
   .quartel-roster { grid-template-columns: minmax(15.5rem, 0.64fr) minmax(0, 1.36fr); }
@@ -594,15 +527,6 @@
 
 @media (max-width: 32rem) {
   .quartel-file { grid-template-columns: minmax(0, 1fr); }
-
-  .quartel-art--detail {
-    min-height: 0;
-    aspect-ratio: 4 / 3;
-    border-block-end: var(--line);
-    border-inline-end: 0;
-  }
-
-  .quartel-art--detail .quartel-art__type { font-size: clamp(2.4rem, 10vw, 4rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

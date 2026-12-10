@@ -1,4 +1,5 @@
 const { AppDataSource } = require('../config/database');
+const { isUniqueConstraintError } = require('../utils/sqliteConstraints');
 const {
     validarNome,
     validarHabilidade,
@@ -12,7 +13,7 @@ const {
 // CREATE - Adicionar herói ao time
 const createHero = async (req, res) => {
     try {
-        const { nome, habilidade, nivel, categoria, origem } = req.body;
+        const { nome, habilidade, nivel = 1, categoria, origem } = req.body;
         const userId = req.user.userId;
 
         // Validações obrigatórias
@@ -37,9 +38,8 @@ const createHero = async (req, res) => {
         }
 
         // Validar nível
-        const nivelFinal = nivel || 1;
-        if (!validarNivel(nivelFinal)) {
-            return res.status(400).json({ error: 'Nível deve estar entre 1 e 100' });
+        if (!validarNivel(nivel)) {
+            return res.status(400).json({ error: 'Nível deve ser um número inteiro entre 1 e 100' });
         }
 
         // Validar categoria
@@ -54,29 +54,23 @@ const createHero = async (req, res) => {
 
         const heroRepo = AppDataSource.getRepository('Hero');
 
-        // Verificar se herói já existe no time do usuário
-        const existingHero = await heroRepo.findOne({
-            where: { userId, nome }
-        });
-
-        if (existingHero) {
-            return res.status(409).json({ error: 'Este herói já está no seu time' });
-        }
-
         const hero = await heroRepo.save({
             userId,
             nome,
             habilidade,
-            nivel: nivelFinal,
+            nivel,
             categoria: categoria || 'Herói',
             origem: origem || null
-        });
+        }, { transaction: false });
 
         return res.status(201).json({
             message: 'Herói adicionado ao time com sucesso!',
             hero
         });
     } catch (error) {
+        if (isUniqueConstraintError(error, 'heroes_team.userId, heroes_team.nome')) {
+            return res.status(409).json({ error: 'Este herói já está no seu time' });
+        }
         console.error('Erro ao criar herói:', error);
         return res.status(500).json({ error: 'Erro interno do servidor' });
     }
@@ -154,8 +148,8 @@ const updateHero = async (req, res) => {
             return res.status(400).json({ error: 'Habilidade inválida' });
         }
 
-        if (nivel && !validarNivel(nivel)) {
-            return res.status(400).json({ error: 'Nível deve estar entre 1 e 100' });
+        if (nivel !== undefined && !validarNivel(nivel)) {
+            return res.status(400).json({ error: 'Nível deve ser um número inteiro entre 1 e 100' });
         }
 
         if (categoria && !validarCategoria(categoria)) {
@@ -169,7 +163,7 @@ const updateHero = async (req, res) => {
         await heroRepo.update(id, {
             nome: nome || hero.nome,
             habilidade: habilidade || hero.habilidade,
-            nivel: nivel || hero.nivel,
+            nivel: nivel ?? hero.nivel,
             categoria: categoria || hero.categoria,
             origem: origem !== undefined ? origem : hero.origem
         });
@@ -181,6 +175,9 @@ const updateHero = async (req, res) => {
             hero: updatedHero
         });
     } catch (error) {
+        if (isUniqueConstraintError(error, 'heroes_team.userId, heroes_team.nome')) {
+            return res.status(409).json({ error: 'Este herói já está no seu time' });
+        }
         console.error('Erro ao atualizar herói:', error);
         return res.status(500).json({ error: 'Erro interno do servidor' });
     }

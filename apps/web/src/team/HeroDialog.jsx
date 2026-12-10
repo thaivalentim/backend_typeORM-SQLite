@@ -1,5 +1,5 @@
-import { Modal } from './Modal.jsx';
-import { displayName } from './heroDossiers.js';
+import { Modal } from '../shared/Modal.jsx';
+import { displayName } from '../heroes/heroDossiers.js';
 
 function heroErrorField(error) {
   if (error?.status !== 400) return undefined;

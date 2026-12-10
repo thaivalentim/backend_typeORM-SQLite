@@ -1,6 +1,6 @@
-import { HeroArt } from './HeroArt.jsx';
-import { displayName, dossierPath, heroDossiers } from './heroDossiers.js';
-import { createHeroPath } from './navigation.js';
+import { HeroArt } from '../heroes/HeroArt.jsx';
+import { displayName, dossierPath, heroDossiers } from '../heroes/heroDossiers.js';
+import { createHeroPath } from '../app/navigation.js';
 import { TeamLoadState } from './TeamLoadState.jsx';
 
 function searchName(value) {

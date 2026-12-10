@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Modal } from './Modal.jsx';
-import { request } from './api.js';
+import { Modal } from '../shared/Modal.jsx';
+import { request } from '../shared/api.js';
 
 export function AccountDialog({ create, expired, onSession, onClose }) {
   const submitting = useRef(null);

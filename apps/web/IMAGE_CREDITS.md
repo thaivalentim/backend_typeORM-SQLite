@@ -1,7 +1,5 @@
 # Créditos das imagens
 
-Esta página é um protótipo de estudo. Para publicar o site, confirme a autorização de uso das artes da Marvel e da fan art.
-
 | Arquivo | Autoria / origem |
 | --- | --- |
 | [spider-hanging-cutout.webp](public/images/spider-hanging-cutout.webp) | Recorte transparente de fan art enviada pela autora do projeto. O artista ainda não foi identificado. |

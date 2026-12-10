@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { HeroArt, HeroThumbnail } from './HeroArt.jsx';
+import { HeroArt, HeroThumbnail } from '../heroes/HeroArt.jsx';
 import { TeamEmptyState } from './TeamEmptyState.jsx';
 import { TeamLoadState } from './TeamLoadState.jsx';
 
