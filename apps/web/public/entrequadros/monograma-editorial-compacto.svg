@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Entrequadros · E compacto</title>
+  <desc id="descricao">E com haste mais grossa e sarjeta diagonal mais aberta, com bordas horizontais alinhadas à grade de 16 unidades.</desc>
+  <style>
+    #claro:target ~ #marca, #claro-vermelho:target ~ #marca { fill: #fffbef; }
+    #vermelho:target ~ #marca .acento, #claro-vermelho:target ~ #marca .acento { fill: #d52b32; }
+  </style>
+  <g id="claro"/>
+  <g id="vermelho"/>
+  <g id="claro-vermelho"/>
+  <g id="marca" fill="#151515">
+    <path id="corpo-do-e" d="M1 1H5L4 4V7H11L10 9H4V12H14L13 15H1Z"/>
+    <path class="acento" id="quadro-superior" d="M7 1H15L14 4H6Z"/>
+  </g>
+</svg>

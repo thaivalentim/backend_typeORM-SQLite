@@ -34,7 +34,7 @@ function TeamFrame({ headingRef, session, onLink, onSignOut, children }) {
             <img src="/images/quartel-times-square.webp" alt="" fetchPriority="high" width="1400" height="933" />
           </div>
           <div className="page-width quartel-banner__title">
-            <h1 ref={headingRef} tabIndex={-1}>Quartel do<br />Esquadrão<span aria-hidden="true">.</span></h1>
+            <h1 ref={headingRef} tabIndex={-1}>Quartel do<br />Entrequadros<span aria-hidden="true">.</span></h1>
           </div>
         </div>
         <div className="quartel-workspace">{children}</div>

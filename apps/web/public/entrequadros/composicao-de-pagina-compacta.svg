@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Entrequadros · Quadros compactos</title>
+  <desc id="descricao">Dois painéis sólidos, desencontrados e divididos por uma sarjeta diagonal mais larga, para uso em tamanhos pequenos.</desc>
+  <style>
+    #claro:target ~ #marca, #claro-vermelho:target ~ #marca { fill: #fffbef; }
+    #vermelho:target ~ #marca .acento, #claro-vermelho:target ~ #marca .acento { fill: #d52b32; }
+  </style>
+  <g id="claro"/>
+  <g id="vermelho"/>
+  <g id="claro-vermelho"/>
+  <g id="marca" fill="#151515">
+    <path id="panoramica" d="M1 1H13L11.5 5.5L1 7.5Z"/>
+    <path class="acento" id="aproximacao" d="M3 9.5L15 7V15H3Z"/>
+  </g>
+</svg>

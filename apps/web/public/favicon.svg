@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <title>Entrequadros</title>
+  <rect width="16" height="16" rx="2" fill="#0b1525"/>
+  <!-- Geometria da versão compacta de Composição de página. -->
+  <path d="M1 1H13L11.5 5.5L1 7.5Z" fill="#fffbef"/>
+  <path d="M3 9.5L15 7V15H3Z" fill="#d52b32"/>
+</svg>

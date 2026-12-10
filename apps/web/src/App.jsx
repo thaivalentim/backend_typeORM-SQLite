@@ -7,7 +7,7 @@ import { TeamPage } from './TeamPage.jsx';
 import './styles.css';
 import './quartel.css';
 
-const sessionKey = 'esquadrao.session';
+const sessionKey = 'entrequadros.session';
 
 function readSession() {
   try {
@@ -76,8 +76,8 @@ export default function App() {
     pageKey.current = nextKey;
     managedFocus.current = false;
 
-    document.title = route.page === 'dossier' ? `${route.nome ? displayName(route.nome) : 'Ficha não encontrada'} — Esquadrão`
-      : route.page === 'team' ? 'Quartel do Esquadrão' : 'Esquadrão — Cadastro de heróis';
+    document.title = route.page === 'dossier' ? `${route.nome ? displayName(route.nome) : 'Ficha não encontrada'} — Entrequadros`
+      : route.page === 'team' ? 'Quartel do Entrequadros' : 'Entrequadros';
 
     if (!previous || focusHandled || previous === nextKey) return;
     const catalogReturn = catalog && window.history.state?.catalogReturn;

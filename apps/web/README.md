@@ -1,4 +1,4 @@
-# Esquadrão Web
+# Entrequadros Web
 
 Interface em React e Vite para consultar fichas em quadrinhos e montar uma equipe de heróis.
 
@@ -14,6 +14,10 @@ npm run dev:web
 Abra o endereço indicado pelo Vite, normalmente `http://localhost:5173`. A página inicial, o catálogo e as fichas públicas funcionam sem a API. Para criar uma conta, entrar ou gerenciar sua equipe, inicie a API em outro terminal. [Configuração da API](../api/README.md)
 
 O Vite encaminha `/api` para `http://127.0.0.1:3001`. Use `VITE_API_URL` para configurar outro endereço, incluindo o caminho `/api`.
+
+## Identidade visual
+
+Com o Vite em execução, abra `/entrequadros/index.html` para consultar o estudo de marca, comparar as três propostas e baixar os SVGs. A interface usa a proposta Composição de página com acento vermelho. [Arquivos do estudo de identidade visual](public/entrequadros/)
 
 ## Catálogo
 

@@ -42,7 +42,7 @@ export function Landing({ session, headingRef, onLogin, onLink, onCreate }) {
                   <span className="cover__emphasis">responsabilidades.</span>
                 </h1>
                 <p className="cover__description">
-                  Cadastre seus heróis, registre suas habilidades e consulte suas fichas no arquivo do Esquadrão.
+                  Explore o catálogo, conheça as histórias dos heróis em quadrinhos e monte sua equipe no Quartel.
                 </p>
                 <a className="button button--night cover__link" href="#herois">Ver heróis <span aria-hidden="true">↓</span></a>
               </div>
@@ -75,10 +75,21 @@ export function Landing({ session, headingRef, onLogin, onLink, onCreate }) {
       </main>
 
       <footer className="site-footer" id="sobre" aria-labelledby="about-title">
-        <div className="page-width site-footer__layout">
-          <Brand />
-          <h2 id="about-title" className="sr-only">Sobre</h2>
-          <p>Projeto pessoal e educacional de desenvolvimento web.</p>
+        <div className="page-width">
+          <div className="site-footer__panels">
+            <div className="site-footer__profile">
+              <h2 id="about-title">Desenvolvido por Thaíza Valentim</h2>
+              <p>Estudante de Engenharia de Computação no Inatel.</p>
+            </div>
+            <nav className="site-footer__links" aria-label="Perfis profissionais">
+              <a href="https://linkedin.com/in/thaíza-valentim-aa635435a">LinkedIn</a>
+              <a href="https://github.com/thaivalentim">GitHub</a>
+            </nav>
+          </div>
+          <div className="site-footer__base">
+            <Brand />
+            <a className="site-footer__return" href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
+          </div>
         </div>
       </footer>
     </>

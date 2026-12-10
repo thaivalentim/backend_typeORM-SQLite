@@ -10,7 +10,7 @@ export function AccountDialog({ create, expired, onSession, onClose }) {
   const [problem, setProblem] = useState('');
   const [message, setMessage] = useState('');
 
-  const title = register ? 'Crie sua conta' : 'Entre no Esquadrão';
+  const title = register ? 'Crie sua conta' : 'Entre no Entrequadros';
 
   useEffect(() => () => submitting.current?.abort(), []);
 

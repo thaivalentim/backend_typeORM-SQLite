@@ -114,7 +114,7 @@ export function HeroPreview({ onCreate, onLink }) {
       })}
 
       <div className="hero-preview__invite">
-        <p>Quem você colocaria no Esquadrão?</p>
+        <p>Quem você chamaria para sua equipe?</p>
         <button className="button button--red" type="button" onClick={onCreate}>
           Cadastrar meu herói <span aria-hidden="true">↗</span>
         </button>

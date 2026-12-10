@@ -3,12 +3,12 @@ export const heroEasterEggs = {
   'homem-aranha': {
     web: {
       sound: 'THWIP!',
-      speech: 'Boa! Quase ninguém repara nesse fio.',
+      speech: 'Opa! Não te vi aí.',
       source: 'https://soundofcomics.sdsu.edu/sound-effects/',
     },
     recruitment: {
       newspaper: 'Clarim Diário',
-      headline: 'Mascarado no Esquadrão',
+      headline: 'Mascarado no Quartel',
       source: 'https://www.comics.org/issue/306800/',
     },
     footnote: {
